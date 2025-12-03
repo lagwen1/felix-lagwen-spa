@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felix Lagwen | Strategic Insights Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (for Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            height: 300px; 
+            max-height: 400px; 
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #E5E7EB;
+            transform: translateX(-50%);
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+    <!-- Chosen Palette: Corporate Blue & Warm Neutral -->
+    <!-- Primary: #1E3A8A (Blue 900), Secondary: #3B82F6 (Blue 500), Accent: #F59E0B (Amber 500) -->
+    <!-- Background: #F3F4F6 (Gray 100), Cards: #FFFFFF (White) -->
+
+    <!-- Application Structure Plan: 
+         1. Hero Section: Executive Summary & Core Value Proposition.
+         2. Key Metrics Dashboard: High-level quantifiers (Years, Markets, etc.).
+         3. Competency Matrix: Radar Chart comparing Strategic vs Technical skills (Interactive).
+         4. Experience Timeline: Interactive list of roles with 'Expand' functionality for details.
+         5. Role Alignment: A 'Fit Analysis' section mapping CV skills directly to JD requirements.
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Radar Chart: Goal -> Skill Balance. Viz -> Chart.js Radar. Interaction -> Hover to see proficiency. Justification -> Best way to show multifaceted senior profile.
+         2. Doughnut Chart: Goal -> Experience Distribution. Viz -> Chart.js Doughnut. Justification -> Shows weight of experience in Managerial vs Specialist roles.
+         3. Filterable Cards: Goal -> Achievement browsing. Interaction -> JS Filter buttons. Justification -> Allows recruiter to focus on 'Strategy' or 'Analytics' specifically.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="text-gray-800">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-xl">FL</div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-tight">Felix Lagwen</h1>
+                        <p class="text-xs text-blue-200">Senior Marketing Research & Analytics Manager</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#overview" class="hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">Overview</a>
+                        <a href="#competencies" class="hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">Competencies</a>
+                        <a href="#experience" class="hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">Experience</a>
+                        <a href="#alignment" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded-md text-sm font-medium">Role Fit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- SECTION 1: Executive Summary & Metrics -->
+        <section id="overview" class="space-y-6">
+            <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-600">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Executive Summary</h2>
+                <p class="text-gray-600 leading-relaxed text-lg">
+                    Senior Marketing Research, Analytics, and Consumer Insights Manager with over <span class="font-bold text-blue-800">11 years</span> of experience. 
+                    Specializing in transforming complex data into actionable commercial strategies within multinational, regulated environments. 
+                    Proven track record in end-to-end insights creation, Board-level storytelling, and managing analytics across 35+ markets.
+                </p>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Metric 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4 hover:shadow-md transition">
+                    <div class="p-3 bg-blue-100 text-blue-600 rounded-lg">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Experience</p>
+                        <p class="text-2xl font-bold text-gray-900">11+ Years</p>
+                    </div>
+                </div>
+                <!-- Metric 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4 hover:shadow-md transition">
+                    <div class="p-3 bg-amber-100 text-amber-600 rounded-lg">
+                        <i class="fas fa-globe text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Global Scope</p>
+                        <p class="text-2xl font-bold text-gray-900">35+ Markets</p>
+                    </div>
+                </div>
+                <!-- Metric 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4 hover:shadow-md transition">
+                    <div class="p-3 bg-green-100 text-green-600 rounded-lg">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Leadership</p>
+                        <p class="text-2xl font-bold text-gray-900">7+ Years</p>
+                    </div>
+                </div>
+                <!-- Metric 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center gap-4 hover:shadow-md transition">
+                    <div class="p-3 bg-purple-100 text-purple-600 rounded-lg">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Tech Stack</p>
+                        <p class="text-md font-bold text-gray-900">SQL, Python, Power BI</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Competency Matrix (Charts) -->
+        <section id="competencies" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Introductory Text -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm h-full flex flex-col justify-center">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Core Competencies</h3>
+                <p class="text-gray-600 mb-6 text-sm">
+                    A unique blend of strategic foresight and technical execution. While many managers rely solely on external agencies, 
+                    I possess the hands-on technical skills to validate data and build predictive models myself, ensuring higher accuracy and speed.
+                </p>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-500">Strategic Planning</span>
+                        <div class="w-2/3 bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-500">Data Analytics (SQL/Py)</span>
+                        <div class="w-2/3 bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-500">Visualization (BI)</span>
+                        <div class="w-2/3 bg-gray-200 rounded-full h-2">
+                            <div class="bg-amber-500 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-500">Consumer Research</span>
+                        <div class="w-2/3 bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Radar Chart Container -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm">
+                <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Skill Proficiency Analysis</h4>
+                <div class="chart-container mx-auto">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Interactive Experience Timeline -->
+        <section id="experience" class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Professional Journey</h2>
+                    <p class="text-gray-500 text-sm mt-1">Select a role to view specific achievements and scope.</p>
+                </div>
+                <!-- Filters -->
+                <div class="flex space-x-2 mt-4 md:mt-0" id="experienceFilters">
+                    <button onclick="filterExperience('all')" class="filter-btn active px-4 py-2 text-sm font-medium rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 transition">All</button>
+                    <button onclick="filterExperience('strategy')" class="filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Strategy</button>
+                    <button onclick="filterExperience('analytics')" class="filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Analytics</button>
+                </div>
+            </div>
+
+            <div class="space-y-6" id="timelineContainer">
+                <!-- Roles will be injected here via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: Role Fit Analysis (Candidate vs JD) -->
+        <section id="alignment" class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-xl shadow-lg p-8 text-white">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">Fit Analysis: Senior Marketing Research Manager</h2>
+                    <p class="text-blue-200 mb-6">
+                        How my profile aligns with NMB Bank's specific requirements based on the provided job description.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <!-- Requirement 1 -->
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">JD: Conduct End-to-End Market Research</h4>
+                                <p class="text-xs text-blue-200 mt-1">Evidence: Led tracking studies with 3rd party firms & brand activation metrics at JTI Tanzania.</p>
+                            </div>
+                        </div>
+
+                        <!-- Requirement 2 -->
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">JD: Predictive Modeling & Tools (Python/SQL)</h4>
+                                <p class="text-xs text-blue-200 mt-1">Evidence: Applied statistical methods using Python to analyze purchase patterns & cross-sell ops.</p>
+                            </div>
+                        </div>
+
+                        <!-- Requirement 3 -->
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">JD: Executive Storytelling & Board Presos</h4>
+                                <p class="text-xs text-blue-200 mt-1">Evidence: Owned end-to-end creation of strategic insights for executive decision-making.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization of Time Allocation -->
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
+                    <h4 class="text-center font-bold mb-4">My Approach: The Strategic Balance</h4>
+                    <div class="chart-container h-64">
+                        <canvas id="fitChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-blue-200 mt-4 italic">Estimated time allocation based on past role performance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm py-8 border-t border-gray-200">
+            <p>&copy; 2025 Felix Lagwen. Interactive Portfolio based on Provided CV and Job Description.</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- DATA STORE ---
+        const experienceData = [
+            {
+                id: 1,
+                role: "Marketing & Sales Analyst",
+                company: "KSCL/ABF (Kilombero Sugar)",
+                location: "Dar es Salaam",
+                period: "Sept 2025 – Present",
+                type: ["analytics", "strategy"],
+                desc: "Conducts in-depth market research and analyzes sales performance, pricing, and competitor strategies to refine marketing strategies and maximize commercial decision-making.",
+                metrics: [
+                    { label: "Focus", value: "Commercial Optimization" },
+                    { label: "Domain", value: "FMCG / Commodities" }
+                ]
+            },
+            {
+                id: 2,
+                role: "Commercial Insights & Analytics Manager",
+                company: "JTI (Global & Switzerland)",
+                location: "Switzerland / Global",
+                period: "Jun 2022 – Feb 2025",
+                type: ["analytics", "leadership"],
+                desc: "Led data governance, reporting, and forecasting initiatives across 35+ markets. Managed global analytical consultants to enhance forecasting reliability.",
+                metrics: [
+                    { label: "Scope", value: "35+ Markets" },
+                    { label: "Level", value: "Managerial (3 Years)" },
+                    { label: "Tools", value: "SQL, Power BI" }
+                ]
+            },
+            {
+                id: 3,
+                role: "Strategy & Insights Manager",
+                company: "JTI (Tanzania & Saudi Arabia)",
+                location: "Multiple Locations",
+                period: "Jul 2016 – May 2022",
+                type: ["strategy", "leadership", "analytics"],
+                desc: "Owned the end-to-end creation of strategic insights presentations. Led tracking studies for brand health and loyalty. Applied analytical methods (Python) for consumer behavior analysis.",
+                metrics: [
+                    { label: "Focus", value: "Brand Health" },
+                    { label: "Level", value: "Managerial (7+ Years)" },
+                    { label: "Output", value: "Board-Level Decks" }
+                ]
+            }
+        ];
+
+        // --- CHART.JS CONFIGURATION ---
+
+        // 1. Radar Chart (Competencies)
+        const ctxSkills = document.getElementById('skillsChart').getContext('2d');
+        const skillsChart = new Chart(ctxSkills, {
+            type: 'radar',
+            data: {
+                labels: ['Market Research', 'Python/SQL Modeling', 'Strategic Storytelling', 'Power BI Dashboarding', 'Team Leadership', 'Commercial Acumen'],
+                datasets: [{
+                    label: 'Proficiency Level (1-10)',
+                    data: [9, 7.5, 9.5, 9, 8.5, 9],
+                    fill: true,
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: 'rgb(59, 130, 246)',
+                    pointBackgroundColor: 'rgb(59, 130, 246)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(59, 130, 246)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#E5E7EB' },
+                        grid: { color: '#E5E7EB' },
+                        pointLabels: {
+                            font: { size: 12, family: 'Inter', weight: '600' },
+                            color: '#374151'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 10,
+                        ticks: { backdropColor: 'transparent', display: false } // Hide chart ticks for cleaner look
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 2. Doughnut Chart (Fit Analysis / Time Allocation)
+        const ctxFit = document.getElementById('fitChart').getContext('2d');
+        const fitChart = new Chart(ctxFit, {
+            type: 'doughnut',
+            data: {
+                labels: ['Strategic Planning', 'Data Analysis & Modeling', 'Stakeholder Management', 'Team Leadership'],
+                datasets: [{
+                    data: [35, 30, 20, 15],
+                    backgroundColor: [
+                        '#60A5FA', // Blue 400
+                        '#34D399', // Green 400
+                        '#FBBF24', // Amber 400
+                        '#A78BFA'  // Purple 400
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#FFF', font: { family: 'Inter' } }
+                    }
+                }
+            }
+        });
+
+        // --- DOM MANIPULATION & LOGIC ---
+
+        const timelineContainer = document.getElementById('timelineContainer');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderTimeline(filterType) {
+            timelineContainer.innerHTML = ''; // Clear existing
+
+            const filteredData = filterType === 'all' 
+                ? experienceData 
+                : experienceData.filter(item => item.type.includes(filterType));
+
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "border border-gray-100 rounded-lg p-5 hover:border-blue-200 hover:shadow-md transition bg-gray-50 group";
+                
+                // Create tags HTML
+                const tagsHtml = item.type.map(t => 
+                    `<span class="inline-block bg-white border border-gray-200 text-xs px-2 py-1 rounded uppercase tracking-wide text-gray-500 mr-2">${t}</span>`
+                ).join('');
+
+                // Create Metrics HTML
+                const metricsHtml = item.metrics.map(m => `
+                    <div class="text-center px-4 py-2 bg-white rounded-lg border border-gray-100 shadow-sm">
+                        <p class="text-xs text-gray-400 uppercase">${m.label}</p>
+                        <p class="font-bold text-gray-800 text-sm">${m.value}</p>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-col lg:flex-row justify-between lg:items-start gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="font-bold text-lg text-blue-900 group-hover:text-blue-600 transition">${item.role}</h3>
+                                ${tagsHtml}
+                            </div>
+                            <p class="text-sm font-semibold text-gray-700 mb-1">${item.company} | ${item.location}</p>
+                            <p class="text-xs text-gray-500 mb-4"><i class="far fa-calendar-alt mr-1"></i> ${item.period}</p>
+                            <p class="text-gray-600 text-sm leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="flex flex-row lg:flex-col gap-2 shrink-0">
+                            ${metricsHtml}
+                        </div>
+                    </div>
+                `;
+                timelineContainer.appendChild(card);
+            });
+        }
+
+        // Filter Logic
+        function filterExperience(type) {
+            // Update buttons styling
+            filterButtons.forEach(btn => {
+                if(btn.textContent.toLowerCase() === type || (type === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('bg-blue-100', 'text-blue-700');
+                    btn.classList.remove('bg-gray-100', 'text-gray-600');
+                } else {
+                    btn.classList.remove('bg-blue-100', 'text-blue-700');
+                    btn.classList.add('bg-gray-100', 'text-gray-600');
+                }
+            });
+            renderTimeline(type);
+        }
+
+        // Initialize
+        renderTimeline('all');
+
+    </script>
+</body>
+</html>
